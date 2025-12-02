@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rock Paper Scissors Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <header class="app-header">
+    <h1>Rock Paper Scissors</h1>
+    <div class="controls">
+      <div class="control-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="dark" selected>Dark</option>
+          <option value="emoji">Emoji</option>
+          <option value="meme">Meme</option>
+        </select>
+      </div>
+      <button id="reset-btn" class="secondary">Reset Game</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game">
+      <div class="scoreboard">
+        <div class="score">
+          <span class="label">Player</span>
+          <span id="player-score">0</span>
+        </div>
+        <div class="score">
+          <span class="label">Computer</span>
+          <span id="computer-score">0</span>
+        </div>
+        <div class="streak">
+          <span class="label">Win streak</span>
+          <span id="win-streak">0</span>
+        </div>
+      </div>
+
+      <div class="arena">
+        <div class="choices">
+          <button class="choice" data-move="rock" id="btn-rock">Rock</button>
+          <button class="choice" data-move="paper" id="btn-paper">Paper</button>
+          <button class="choice" data-move="scissors" id="btn-scissors">Scissors</button>
+        </div>
+
+        <div class="emoji-choices">
+          <!-- Shown only in Emoji theme -->
+          <button class="choice emoji" data-move="rock">👊</button>
+          <button class="choice emoji" data-move="paper">✋</button>
+          <button class="choice emoji" data-move="scissors">✌️</button>
+        </div>
+
+        <div id="result" class="result">Make your move!</div>
+
+        <div class="last-moves">
+          <div><strong>Player:</strong> <span id="player-move">—</span></div>
+          <div><strong>Computer:</strong> <span id="computer-move">—</span></div>
+        </div>
+
+        <div id="win-animation" class="win-animation"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>Leaderboard</h2>
+      <p class="small">Highest streaks (localStorage)</p>
+
+      <form id="save-form" class="save-form">
+        <input id="player-name" type="text" placeholder="Enter your name" />
+        <button type="submit">Save streak</button>
+      </form>
+
+      <ul id="leaderboard" class="leaderboard"></ul>
+      <button id="clear-leaderboard" class="secondary small">Clear leaderboard</button>
+    </aside>
+  </main>
+
+  <!-- Optional audio -->
+  <audio id="audio-win" src="assets/win.mp3" preload="auto"></audio>
+  <audio id="audio-lose" src="assets/lose.mp3" preload="auto"></audio>
+  <audio id="audio-tie" src="assets/tie.mp3" preload="auto"></audio>
+
+  <footer class="footer">
+    <p>Built with HTML, CSS, and JavaScript. No frameworks.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

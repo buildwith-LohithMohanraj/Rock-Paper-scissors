@@ -1,0 +1,174 @@
+/* Base layout and reset */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label { font-size: 12px; opacity: 0.8; }
+select, input, button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+button {
+  background: #3b82f6; /* blue */
+  color: white;
+  cursor: pointer;
+}
+button.secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+button.small { padding: 6px 10px; font-size: 12px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  padding: 24px;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.game { display: grid; gap: 16px; }
+.scoreboard {
+  display: flex; gap: 24px; align-items: center; flex-wrap: wrap;
+}
+.score, .streak {
+  background: rgba(255,255,255,0.08);
+  padding: 10px 14px; border-radius: 8px;
+}
+.score .label, .streak .label { font-size: 12px; opacity: 0.8; }
+
+.arena {
+  background: rgba(255,255,255,0.06);
+  padding: 20px; border-radius: 12px;
+  position: relative;
+  min-height: 260px;
+}
+
+.choices, .emoji-choices {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.choice {
+  background: #10b981; /* teal */
+  border: none;
+}
+.choice.emoji {
+  font-size: 24px;
+  width: 56px; height: 56px; display: none;
+}
+
+/* Show/hide sets based on theme */
+body.theme-emoji .choices { display: none; }
+body.theme-emoji .choice.emoji { display: inline-flex; align-items: center; justify-content: center; }
+body.theme-emoji .emoji-choices { display: flex; }
+
+.result {
+  font-size: 18px; margin: 8px 0 12px; min-height: 24px;
+}
+
+.last-moves {
+  display: flex; gap: 24px; font-size: 14px; opacity: 0.9;
+}
+
+/* Win celebration animation (confetti dots) */
+.win-animation {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.win-animation.active::before,
+.win-animation.active::after {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle, #f59e0b, #ef4444);
+  animation: pop 700ms ease-out forwards;
+}
+.win-animation.active::before { top: 20%; left: 30%; }
+.win-animation.active::after { top: 60%; left: 70%; }
+
+@keyframes pop {
+  0% { transform: scale(0.2); opacity: 0.8; }
+  60% { transform: scale(2.2); opacity: 1; }
+  100% { transform: scale(0.8) translateY(40px); opacity: 0; }
+}
+
+/* Sidebar */
+.sidebar {
+  background: rgba(255,255,255,0.06);
+  padding: 16px; border-radius: 12px;
+}
+.save-form {
+  display: flex; gap: 8px; margin-bottom: 12px;
+}
+.leaderboard {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 8px;
+}
+.leaderboard li {
+  background: rgba(255,255,255,0.08);
+  padding: 8px 10px; border-radius: 8px; display: flex; justify-content: space-between;
+}
+
+/* Footer */
+.footer { padding: 16px 24px; opacity: 0.7; }
+
+/* Themes */
+body.theme-dark {
+  background: #0f172a; /* slate-900 */
+  color: #e5e7eb;      /* gray-200 */
+}
+body.theme-emoji {
+  background: #111827; color: #f3f4f6;
+}
+body.theme-meme {
+  color: #111827;
+  background:
+    url('assets/meme-bg.jpg'), /* optional image */
+    linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-size: cover, auto;
+  background-blend-mode: multiply;
+}
+
+/* Meme mode fun styles */
+body.theme-meme .arena {
+  border: 2px dashed #111827;
+  background: rgba(255,255,255,0.7);
+}
+body.theme-meme .result {
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  font-size: 20px;
+}
+
+/* Focus styles */
+button:focus, select:focus, input:focus {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
